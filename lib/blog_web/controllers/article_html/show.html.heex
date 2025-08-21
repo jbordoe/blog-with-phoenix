@@ -1,0 +1,10 @@
+<h1 class="text-3xl font-bold">
+  <%= @article.title %>
+</h1>
+
+<%= for paragraph <- String.split(@article.body, "\n\n") do %>
+  <p>
+    <%= paragraph %>
+  </p>
+  <br>
+<% end %>
