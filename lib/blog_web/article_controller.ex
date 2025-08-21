@@ -13,4 +13,21 @@ defmodule BlogWeb.ArticleController do
     article = Repo.get(Article, id)
     render(conn, :show, article: article)
   end
+
+  def new(conn, _params) do
+    changeset = Article.changeset(%Article{}, %{})
+    render(conn, :new, changeset: changeset)
+  end
+
+  def create(conn, %{"article" => article_params}) do
+    case %Article{} |> Article.changeset(article_params) |> Repo.insert() do
+      {:ok, article} ->
+        conn
+        |> put_flash(:info, "Article created successfully.")
+        |> redirect(to: ~p"/articles/#{article}")
+
+      {:error, %Ecto.Changeset{} = changeset} ->
+        render(conn, :new, changeset: changeset)
+    end
+  end
 end
