@@ -9,7 +9,7 @@
   <%= for article <- @articles do %>
     <li class="pb-2">
       <a href={~p"/articles/#{article.id}"}>
-        <%= article.title %>
+        <%= article.title %> | <a href={~p"/articles/#{article.id}/edit"} class="text-blue-500 hover:underline">Edit</a>
       </a>
     </li>
   <% end %>

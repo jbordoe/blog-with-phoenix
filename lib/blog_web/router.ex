@@ -21,7 +21,9 @@ defmodule BlogWeb.Router do
     get "/articles", ArticleController, :index
     get "/articles/new", ArticleController, :new
     get "/articles/:id", ArticleController, :show
+    get "/articles/:id/edit", ArticleController, :edit
     post "/articles", ArticleController, :create
+    put "/articles/:id", ArticleController, :update
   end
 
   # Other scopes may use custom stacks.
