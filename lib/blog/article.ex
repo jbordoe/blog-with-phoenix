@@ -14,5 +14,7 @@ defmodule Blog.Article do
     article
     |> cast(attrs, [:title, :body])
     |> validate_required([:title, :body])
+    |> validate_length(:title, min: 3, max: 100)
+    |> validate_length(:body, min: 10)
   end
 end
