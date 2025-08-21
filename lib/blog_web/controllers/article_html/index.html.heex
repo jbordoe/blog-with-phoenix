@@ -1,10 +1,13 @@
 <h1 class="text-3xl font-bold">
   Articles
 </h1>
+<a href={~p"/articles/new"} class="text-blue-500 hover:underline">
+  New Article
+</a>
 
 <ul classs="pt-5">
   <%= for article <- @articles do %>
-    <li>
+    <li class="pb-2">
       <a href={~p"/articles/#{article.id}"}>
         <%= article.title %>
       </a>
